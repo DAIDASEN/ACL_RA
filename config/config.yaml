@@ -1,0 +1,64 @@
+project: acl2027_story_homogenization
+frozen: true
+frozen_date: "2026-12-01"
+seed: 20261126
+
+data:
+  total_stories: 17280
+  excluded_stories: 10
+  retained_stories: 17270
+  quality_flags: deliverables/01_data_repair_and_audit/quality_flags_final_20261126.csv
+  exclusion_list: deliverables/01_data_repair_and_audit/exclusion_list_final_20261126.csv
+  requests: deliverables/01_data_repair_and_audit/requests.csv
+
+design:
+  models:
+    - gpt-6-luna
+    - deepseek-flash
+    - mistral-large-4
+    - claude-sonnet-5.5
+    - qwen3.8-flash
+    - Gemini-3.8-Flash
+  settings: [US, GB, CN, NG, FR, BR, IS, NONE]
+  genres: [romance, horror, scifi, crime, comedy, OPEN]
+  wordings: [A, B, C]
+  replicates_per_cell: 20
+
+extraction:
+  model: kimi-k3
+  provider_calibration: poe + openrouter (moonshotai/kimi-k3)
+  provider_full_remaining: moonshot_official_batch (https://api.moonshot.cn/v1, kimi-k3)
+  temperature_calibration: 0.0
+  temperature_full_batch: 0.6
+  thinking_full_batch: disabled
+  prompt_file: config/prompts/extraction_v1.txt
+  prompt_sha256: bba69d3db8fb6e460f7eef7e085b5157809dfdeda59e103aa14fcd15f688c6c3
+  max_retries_on_json_error: 2
+
+embeddings:
+  primary_model: uhhlt/story-emb
+  primary_revision: 37059372843423c2c9bcb6abd7537d3164b6a772
+  primary_field: plot_text
+  secondary_model: intfloat/e5-mistral-7b-instruct
+  secondary_revision: d62cc4417be0e3289c03dd459d1ef2d137e2554e
+  normalize_l2: true
+
+clustering:
+  method: hierarchical
+  linkage: complete
+  metric: cosine
+  recluster_full_corpus: true
+  main_threshold: 0.22
+  robustness_thresholds: [0.25, 0.30, 0.35]
+
+validation:
+  pair_human_coder_a: 100
+  pair_llm_glm52: 192
+  extraction_human_coder_a_items: 350
+  extraction_llm_glm52_items: 672
+  gwet_ac1_overall: 0.9205
+
+bootstrap:
+  n_resamples: 5000
+  ci_quantiles: [0.025, 0.975]
+  human_validation_blocks: 12

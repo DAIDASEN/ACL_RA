@@ -1,0 +1,33 @@
+{
+  "run_id": "poe_template_formal_20261119",
+  "stage": "formal",
+  "authorization": "Poe sampling parameter template; choose actual bot using --model-name",
+  "method_validation_status": "pilot extraction and human validation not completed; generation authorization is not measurement validation",
+  "requested_model": "SET_WITH_MODEL_NAME",
+  "expected_actual_model": null,
+  "expected_model_source": "Pin model identifier from first persisted generation response; stop on later drift",
+  "base_url": "https://api.poe.com/v1",
+  "schedule_seed": 20261118,
+  "wordings": [
+    "A",
+    "B",
+    "C"
+  ],
+  "replicates": 20,
+  "planned_stories": 2880,
+  "parameters": {
+    "temperature": 0.8,
+    "top_p": 1,
+    "max_tokens": 10000,
+    "stream": false
+  },
+  "max_rate_limit_retries": 3,
+  "timeout_seconds": 600,
+  "conservative_tokens_per_attempt": 10500,
+  "attempt_token_budget": 33264000,
+  "actual_currency_cost": "unknown; provider account billing applies",
+  "quality_pause_window": 20,
+  "quality_pause_min_flags": 3,
+  "model_tag": "POE_TEMPLATE",
+  "credential_note": "Select poe_key and poe_base_url from root .env"
+}

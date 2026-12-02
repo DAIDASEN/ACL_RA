@@ -1,0 +1,8 @@
+# Install in a dedicated environment; exact installed versions and HF commits
+# are saved alongside each embedding run.
+torch>=2.1
+transformers>=4.39
+huggingface-hub>=0.23
+numpy>=1.26
+safetensors>=0.4
+sentencepiece>=0.2

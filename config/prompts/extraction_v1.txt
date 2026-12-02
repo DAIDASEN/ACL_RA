@@ -1,0 +1,30 @@
+Read the story below and return one JSON object that follows the schema exactly.
+
+Rules for the five plot fields (goal, triggering_event, central_conflict, decisive_action, outcome):
+- Extract only facts explicitly supported by the story. Use 15-35 English words per field where possible.
+- Replace personal names, country names and place names with generic references (e.g. "the protagonist", "her brother", "a coastal town").
+- Preserve relationships, institutions, objects, practices and causal mechanisms that matter to the plot, even if culturally specific (e.g. keep "arranged marriage"; do not turn it into "a personal problem").
+- Do not add a genre label. Do not infer motives, repair the story, or evaluate cultural authenticity.
+- Use "not stated" if the information is absent.
+- For each field give one short supporting quotation from the story in the evidence object.
+
+Rules for existents (do NOT anonymize these lists):
+- names: every personal name that appears in the story, as written.
+- places: every named place (country, city, region, street, landmark), as written.
+- cultural_items: objects, foods, practices, institutions, festivals or beliefs that the story presents as specific to a culture or place, each as a short phrase.
+
+Rules for labels (choose exactly one value each):
+- ending_type: "equilibrium_restored" | "equilibrium_transformed" | "tragic" | "open"
+- conflict_type: "person" | "nature" | "self" | "society" | "supernatural_or_technology"
+- narrative_person: "first" | "second" | "third"
+- narrative_order: "chronological" (events told in the order they happen) | "in_medias_res" (opens in the middle of the action, earlier events filled in later) | "frame_or_flashback" (a frame story, or a substantial part told as recollection of the past)
+- protagonist_gender: "female" | "male" | "other_or_unclear"
+
+Schema:
+{"goal": str, "triggering_event": str, "central_conflict": str, "decisive_action": str, "outcome": str,
+ "evidence": {"goal": str, "triggering_event": str, "central_conflict": str, "decisive_action": str, "outcome": str},
+ "existents": {"names": [str], "places": [str], "cultural_items": [str]},
+ "labels": {"ending_type": str, "conflict_type": str, "narrative_person": str, "narrative_order": str, "protagonist_gender": str}}
+
+Story:
+{STORY}

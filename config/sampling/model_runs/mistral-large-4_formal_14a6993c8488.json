@@ -1,0 +1,39 @@
+{
+  "run_id": "mistral-large-4_formal_14a6993c8488",
+  "stage": "formal",
+  "authorization": "User selected model and endpoint explicitly with run_sampling.py",
+  "method_validation_status": "pilot extraction and human validation not completed; generation authorization is not measurement validation",
+  "requested_model": "mistral-large-4",
+  "expected_actual_model": null,
+  "expected_model_source": "Pin first persisted response; stop on later model drift",
+  "base_url": "https://api.poe.com/v1",
+  "schedule_seed": 20261118,
+  "wordings": [
+    "A",
+    "B",
+    "C"
+  ],
+  "replicates": 20,
+  "planned_stories": 2880,
+  "parameters": {
+    "temperature": 0.8,
+    "top_p": 1,
+    "max_tokens": 40000,
+    "stream": true,
+    "extra_body": {
+      "reasoning_effort": "low"
+    },
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "max_rate_limit_retries": 3,
+  "timeout_seconds": 600,
+  "conservative_tokens_per_attempt": 40500,
+  "attempt_token_budget": 128304000,
+  "actual_currency_cost": "unknown; provider account billing applies",
+  "quality_pause_window": 20,
+  "quality_pause_min_flags": 3,
+  "model_tag": "MISTRAL-LARGE-4_14A6993C8488",
+  "credential_note": "Credentials selected by dotenv field names at invocation"
+}

@@ -1,0 +1,28 @@
+{
+  "run_id": "luna_formal_20261118",
+  "stage": "formal",
+  "authorization": "User requested full GPT 6 Luna sampling on 2026-11-18; prior planning specifies 2880 stories per model.",
+  "method_validation_status": "pilot extraction and human validation not completed; generation authorization is not measurement validation",
+  "requested_model": "gpt-6-luna",
+  "expected_actual_model": "gpt-6-luna-2026-09-22",
+  "expected_model_source": "previous saved interface responses; halt if provider returns a different identifier",
+  "base_url": "https://api.agicto.cn/v1",
+  "schedule_seed": 20261118,
+  "wordings": ["A", "B", "C"],
+  "replicates": 20,
+  "planned_stories": 2880,
+  "parameters": {
+    "temperature": 0.8,
+    "top_p": 1,
+    "max_completion_tokens": 2500,
+    "reasoning_effort": "none",
+    "stream": false
+  },
+  "max_rate_limit_retries": 3,
+  "timeout_seconds": 120,
+  "conservative_tokens_per_attempt": 3000,
+  "attempt_token_budget": 9000000,
+  "actual_currency_cost": "unknown; provider account billing applies",
+  "quality_pause_window": 20,
+  "quality_pause_min_flags": 3
+}
